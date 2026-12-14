@@ -54,7 +54,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "square":
@@ -65,7 +65,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "circle":
@@ -76,7 +76,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast        
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb        
         )
     elif shape == "cross":
         cross_size = np.sqrt(object_size)
@@ -89,7 +89,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "ellipse":
@@ -102,7 +102,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "parallelogram":
@@ -116,7 +116,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "polygon":
@@ -129,7 +129,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "random":
@@ -144,7 +144,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast
+            object_rel_permittivity=(contrast + epsilon_rb) / epsilon_rb
         )
     elif shape == "random_gaussians":
         return draw.random_gaussians(
@@ -154,7 +154,7 @@ def _draw_ground_truth(p, config, resolution):
             distance_from_border=0.1,
             resolution=resolution,
             surface_area=(1.0, 1.0),
-            rel_permittivity_amplitude=(contrast) + epsilon_rb,  # variation amplitude
+            rel_permittivity_amplitude=(contrast + epsilon_rb) / epsilon_rb,  # variation amplitude
             axis_length_x=config.Lx,
             axis_length_y=config.Ly,
             background_rel_permittivity=epsilon_rb,
@@ -172,7 +172,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity= (contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "star5":
@@ -184,7 +184,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity= (contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "star6":
@@ -196,7 +196,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity= (contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "rhombus":
@@ -209,7 +209,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity= (contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "trapezoid":
@@ -223,7 +223,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast,
+            object_rel_permittivity= (contrast + epsilon_rb) / epsilon_rb,
             rotate=rotate
         )
     elif shape == "ring":
@@ -236,7 +236,7 @@ def _draw_ground_truth(p, config, resolution):
             axis_length_y=config.Ly,
             resolution=resolution,
             background_rel_permittivity=epsilon_rb,
-            object_rel_permittivity=epsilon_rb + contrast
+            object_rel_permittivity= (contrast + epsilon_rb) / epsilon_rb
             
         )
     else:

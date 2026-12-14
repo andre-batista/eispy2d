@@ -28,21 +28,22 @@ params = {
     "image_size": (2.0, 2.0),
     "observation_radius": 6.0,
     "background_permittivity": 1.0,
-    "resolution": (60, 60),
+    "resolution": (100, 100),
     "noise_level": 1.0,    
-    "disp": True,
+    "disp": False,
     "contrast": 0.25,
     "object_size": 1.0,
-    "number_sources": 30,
-    "number_measurements": 30,
-    "shape": "random",
+    "number_sources": 15,
+    "number_measurements": 15,
+    "shape": "star5",
     "center": [0.0, 0.0],
 }
+res = params["resolution"]
+
+file = "bayes_data.pkl"
+net = BayesNetwork.load(file)
 
 
+params["disp"] = True
+api.evaluate(net.solve, params=params)
 
-#net = BayesNetwork.load("data/bayes_data_6.pkl")
-net = BayesNetwork.load("data/bayes_data_1000_80.pkl")
-net.DECISION = "mean"
-
-api.evaluate(net.solve, params)

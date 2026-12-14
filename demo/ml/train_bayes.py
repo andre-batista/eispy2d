@@ -35,18 +35,18 @@ FORWARD_KWARGS = {"tolerance": 0.001, "maximum_iterations": 5000}
 
 # Variable parameters for the random mode
 
-SOURCES = [5, 10, 15, 20]
-MEASUREMENTS = [5, 10, 15, 20]
+SOURCES = [15]
+MEASUREMENTS = [15]
 SHAPES = ["triangle", "square", "circle", "cross", "ellipse",
           "parallelogram", "polygon", "star4", "star5", "star6",
           "rhombus", "trapezoid", "ring", "random", "random_gaussians"]
 
 WAVELENGTH_RANGE = (1.0, 1.0)
 OBJECT_SIZE_RANGE = (1.0, 1.0)
-CONTRAST_RANGE = (0.1, 1.5)
+CONTRAST_RANGE = (0.1, 0.5)
 BACKGROUND_PERMITTIVITY_RANGE = (1.0, 1.0)
 
-CENTER_RANGE = 1.0
+CENTER_RANGE = [-1.0, 1.0]
 
 
 # grid mode
@@ -63,11 +63,11 @@ MODE = "random"
 N_SAMPLES = 1000
 SEED = 0
 
-N_IF_BINS = 80
-N_SF_BINS = 80
-N_CHI_BINS = 80
+N_IF_BINS = 40
+N_SF_BINS = 40
+N_CHI_BINS = 100
 
-N_CALIB = 1000
+N_CALIB = 100
 CALIB_SEED = 12345
 
 # Parallelization parameters
@@ -118,7 +118,7 @@ def random_params(n, seed=SEED):
         p["number_measurements"] = int(rng.choice(MEASUREMENTS))
         p["shape"] = str(rng.choice(SHAPES))
         p["center"] = rng.uniform(
-            -CENTER_RANGE, CENTER_RANGE, 2
+            CENTER_RANGE[0], CENTER_RANGE[1], 2
         ).tolist()
         p["rotate"] = float(rng.uniform(0.0, 180.0))
 
@@ -138,7 +138,6 @@ def make_instance(params):
     assert chi.shape == res, f"chi {chi.shape} != resolution {res}"
     return scf, idf, gs, gd, res, chi
 
-
 def _format_label(i, p):
     return (
         f"#{i:04d} "
@@ -154,12 +153,14 @@ def _format_label(i, p):
     )
 
 
+
 def _calib_worker(p):
     try:
         scf, idf, gs, gd, res, chi = make_instance(p)
         return scf, idf, gs, chi
-    except Exception:
-        return None
+    except Exception as e:
+        return ("__error__", repr(e))
+
 
 
 def _train_worker(p):
@@ -262,7 +263,7 @@ if __name__ == "__main__":
     print(f"Células (IF,SF) ocupadas: {trainer.occupied_cells()}"
           f"/{trainer.N_IF_BINS * trainer.N_SF_BINS}")
 
-    trainer.save("bayes_data_1000_80.pkl")
+    trainer.save("bayes_data.pkl")
 
     # Tests the network with a single random instance
     test_params = next(random_params(1, seed=999))
